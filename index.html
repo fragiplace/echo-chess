@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="el"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echo Chess · Σκάκι με τη φωνή σου</title>
+<meta name="description" content="Εξάσκηση στο τυφλό σκάκι με αγγλικές φωνητικές εντολές για Android και Windows.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+</head><body>
+<header><div class="wrap top">
+<a class="brand" href="#home"><img src="mark.svg" width="36" height="36" alt="">Echo Chess</a>
+<nav><a href="#practice" data-en="Training">Εξάσκηση</a><a href="#commands" data-en="Voice commands">Εντολές</a><a href="#install" data-en="Installation">Εγκατάσταση</a></nav>
+<div class="languages" aria-label="Language"><button id="el" aria-pressed="true">ΕΛ</button><button id="en" aria-pressed="false">EN</button></div></div></header>
+<main id="home">
+<div class="hero wrap">
+<div class="intro">
+<div class="eyebrow"><i></i><span data-en="BLINDFOLD CHESS">ΤΥΦΛΟ ΣΚΑΚΙ</span><em>v1.3.1</em></div>
+<h1><span data-en="Play chess">Παίξε σκάκι</span><br><span class="mint" data-en="by voice.">με τη φωνή σου.</span></h1>
+<p class="lead" data-en="Say your move in English, hear Stockfish reply and keep the position in your mind. Show the board whenever you want.">Πες την κίνησή σου στα αγγλικά, άκου την απάντηση του Stockfish και κράτα τη θέση στο μυαλό σου. Εμφάνισε τη σκακιέρα όποτε θέλεις.</p>
+<div class="downloads">
+<a class="btn primary" data-file="Echo-Chess.apk" download><svg viewBox="0 0 24 24"><path d="M3 16a9 9 0 0 1 18 0Z" fill="currentColor"/><path d="m6 5 2 3m10-3-2 3" stroke="currentColor" stroke-width="1.6"/><path d="M8 12h.2m7.6 0h.2" stroke="#90eed1" stroke-width="2" stroke-linecap="round"/></svg>Android <svg class="down"><use href="#arrow"/></svg></a>
+<a class="btn" data-file="Echo-Chess-Windows.zip" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 5l9-1.3V11H2zm10.4-1.5L22 2v9h-9.6zM2 12.5h9v7.8L2 19zm10.4 0H22V22l-9.6-1.5z"/></svg>Windows <svg class="down"><use href="#arrow"/></svg></a>
+<button id="scan" class="btn" aria-label="QR code" title="QR code"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM13 13h4v4h4v4h-5m-3 0v-4m8-4v1"/></svg></button>
+</div>
+<p class="small"><span data-en="Free · No account · Works offline">Δωρεάν · Χωρίς λογαριασμό · Λειτουργεί offline</span></p>
+<a class="installLink" href="#install"><span data-en="How to install">Οδηγίες εγκατάστασης</span> <span>↘</span></a>
+</div>
+<div class="visual">
+<div class="rings"></div><div id="wave" aria-hidden="true"></div>
+<div class="phone"><div class="screen"><div class="camera"></div><img id="shot" width="384" height="776" src="game.png" alt="Echo Chess · Game"></div></div>
+<button id="sample" title="Play voice example" aria-label="Play voice example"><span id="play">▶</span><span><b id="phrase">Knight F three</b><span id="mini" aria-hidden="true"></span></span><strong id="san">Nf3</strong></button>
+<div class="carousel"><button id="prev" aria-label="Previous">←</button><span id="slideName"></span><button id="next" aria-label="Next">→</button></div>
+</div>
+</div>
+<div class="wrap stats"><div><b>1.280</b><span data-en="Audio puzzles">Ηχητικοί γρίφοι</span></div><div><b>7</b><span data-en="Academy levels">Επίπεδα Academy</span></div><div><b>8</b><span data-en="Opponent strengths">Επίπεδα αντιπάλου</span></div><div><b>Stockfish 18</b><span data-en="Local analysis">Τοπική ανάλυση</span></div></div>
+<section class="wrap" id="practice"><div class="kicker" data-en="TRAINING">ΕΞΑΣΚΗΣΗ</div>
+<h2 data-en="Where does the rook land?">Πού καταλήγει ο πύργος;</h2>
+<div class="drill"><div><p class="lead" data-en="Picture a white rook on d7. Move it one square up and two squares left. Which square is it on now?">Φαντάσου έναν λευκό πύργο στο d7. Πήγαινέ τον ένα τετράγωνο πάνω και δύο αριστερά. Σε ποιο τετράγωνο βρίσκεται τώρα;</p>
+<div id="quiz"><button>c8</button><button>b8</button><button>b6</button></div>
+<p id="result" aria-live="polite"></p><small data-en="In the app, say “Memory mode” for more exercises.">Στην εφαρμογή πες “Memory mode” για περισσότερες ασκήσεις.</small></div>
+<div id="board" aria-hidden="true"></div></div></section>
+<section class="wrap" id="commands"><div class="kicker" data-en="VOICE GUIDE">ΦΩΝΗΤΙΚΟΣ ΟΔΗΓΟΣ</div><h2 data-en="What can I say?">Τι μπορώ να πω;</h2>
+<p class="lead" data-en="Wait for the tone and speak in English. You can interrupt a spoken exercise with “Next”, “Hint” or “Repeat”. If the app is saying the same word, add “Chess” first.">Περίμενε τον τόνο και μίλησε στα αγγλικά. Διακόπτεις την εκφώνηση με “Next”, “Hint” ή “Repeat”. Αν η εφαρμογή λέει την ίδια λέξη, βάλε το “Chess” μπροστά.</p>
+<div id="tabs"></div><input type="search" id="search" placeholder="Αναζήτηση εντολής" aria-label="Search commands"><div id="rows"></div>
+</section>
+<section id="install" class="wrap"><div class="kicker" data-en="DOWNLOADS">ΛΗΨΕΙΣ</div><h2 data-en="Install Echo Chess">Εγκατάσταση</h2>
+<div class="platforms"><article><h3>Android <small>9+ · 64-bit</small></h3>
+<ol><li data-en="Download the APK and open it from Downloads.">Κατέβασε το APK και άνοιξέ το από τις Λήψεις.</li><li data-en="If prompted, allow installs from this source only if you trust it. Turn that permission off again after installation.">Αν ζητηθεί, επίτρεψε την εγκατάσταση από τη συγκεκριμένη πηγή μόνο αν την εμπιστεύεσαι. Απενεργοποίησε ξανά την άδεια μετά.</li><li data-en="Allow microphone access while using the app. After the tone say “New game”.">Δώσε άδεια μικροφώνου κατά τη χρήση. Μετά τον τόνο πες “New game”.</li></ol><a class="btn primary" download data-file="Echo-Chess.apk">Android · APK · 53 MB ↓</a></article>
+<article><h3>Windows <small>10 / 11 · x64</small></h3><ol>
+<li data-en="Download the ZIP and extract the entire folder.">Κατέβασε το ZIP και αποσυμπίεσε ολόκληρο τον φάκελο.</li><li data-en="Open Echo Chess.exe inside the folder. Microsoft Edge WebView2 is required.">Άνοιξε το Echo Chess.exe μέσα από τον φάκελο. Χρειάζεται το Microsoft Edge WebView2.</li><li data-en="Allow microphone access. Say “Sound check” to test your microphone.">Δώσε πρόσβαση στο μικρόφωνο. Πες “Sound check” για δοκιμή.</li></ol><a class="btn" download data-file="Echo-Chess-Windows.zip">Windows · ZIP · 73 MB ↓</a></article></div>
+<p class="small" data-en="For offline speech, install an English text-to-speech voice on your device. Speech recognition runs locally. No iOS version is available. Do not play while driving.">Για εκφώνηση offline χρειάζεσαι εγκατεστημένη αγγλική φωνή στη συσκευή. Η αναγνώριση γίνεται τοπικά. Δεν υπάρχει έκδοση iOS. Μην παίζεις ενώ οδηγείς.</p>
+<details><summary data-en="Release history">Ιστορικό εκδόσεων</summary><p data-en="1.3.1 · Android layout and microphone permission fixes. Public packages use your device’s English voice.">1.3.1 · Βελτιωμένη διάταξη Android και αναμονή άδειας μικροφώνου. Τα πακέτα διανομής χρησιμοποιούν την αγγλική φωνή της συσκευής.</p><p data-en="1.3 · Interrupt spoken exercises by voice.">1.3 · Διακοπή της εκφώνησης με φωνητικές εντολές.</p><p data-en="1.0 · Memory mode, daily challenge and personal puzzles.">1.0 · Ασκήσεις μνήμης, καθημερινή προπόνηση και προσωπικοί γρίφοι.</p></details>
+<details><summary data-en="Report a problem">Αναφορά προβλήματος</summary><p data-en="Include your device, version and what happened. Avoid personal information in public reports.">Γράψε τη συσκευή σου, την έκδοση και τι συνέβη. Απόφυγε προσωπικά στοιχεία στις δημόσιες αναφορές.</p><a id="report" data-en="Report on GitHub">Αναφορά στο GitHub</a></details>
+</section></main>
+<footer><div class="wrap"><b>Echo Chess</b><a href="NOTICE.txt" data-en="Licenses">Άδειες</a><a data-file="Stockfish-18-source.zip" download data-en="Stockfish source">Κώδικας Stockfish</a><a data-file="SHA256SUMS.txt" download>SHA-256</a></div></footer>
+<dialog id="qr"><button id="close" aria-label="Close">×</button><h3 data-en="Open on your phone">Άνοιγμα στο κινητό</h3><img width="220" height="220" src="qr.svg" alt="QR code"><p id="qrNote"></p></dialog>
+<svg style="display:none"><symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<script src="site.js"></script></body></html>
