@@ -1,5 +1,8 @@
-Echo Chess 1.3.1
+Echo Chess 2.0.0
 Requires an English system text-to-speech voice.
+Puzzles from https://database.lichess.org/ (CC0 1.0).
+20,000 included and 20,000 optional. Initial opponent move applied. Puzzle IDs retained.
+https://creativecommons.org/publicdomain/zero/1.0/
 The unmodified Stockfish.js engine and accompanying license are in app/assets (assets in Android).
 Engine source is supplied as Stockfish-18-source.zip alongside both downloads.
 

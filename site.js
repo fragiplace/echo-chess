@@ -42,13 +42,13 @@ function board(){
 for(const b of all('#quiz button'))b.onclick=()=>{answer=b.textContent;board()};
 const groups=[
  ['Μενού','Menu',[
- ['New game','Νέα παρτίδα','Start a game'],['Game settings','Ρυθμίσεις παρτίδας','Game settings'],['Audio puzzles','Ηχητικοί γρίφοι','Open audio puzzles'],['Memory mode','Ασκήσεις μνήμης','Train your memory'],['Academy','Μαθήματα','Open lessons'],['Daily challenge','Ημερήσια πρόκληση','Daily challenge'],['My puzzles','Γρίφοι από τις παρτίδες σου','Puzzles from your games'],['Exit','Επιστροφή στο μενού','Return to the main menu'],['Help','Διαθέσιμες εντολές','Hear available commands']]],
+ ['Start my daily training','Προσωπικό πρόγραμμα με τον AI Coach','Adaptive daily plan'],['My statistics','Βαθμολογίες ανά δεξιότητα','Skill ratings'],['Check for updates','Έλεγχος έκδοσης στο GitHub','Check GitHub for updates'],['New game','Νέα παρτίδα','Start a game'],['Game settings','Ρυθμίσεις παρτίδας','Game settings'],['Audio puzzles','Ηχητικοί γρίφοι','Open audio puzzles'],['Memory mode','Ασκήσεις μνήμης','Train your memory'],['Academy','Μαθήματα','Open lessons'],['Daily challenge','Ημερήσια πρόκληση','Daily challenge'],['My puzzles','Γρίφοι από τις παρτίδες σου','Puzzles from your games'],['Exit','Επιστροφή με Yes, ακύρωση με No','Yes to return, No to stay'],['Help','Διαθέσιμες εντολές','Hear available commands']]],
  ['Παρτίδα','Game',[
  ['E four','e4 · Κίνηση πιονιού','e4 · Pawn move'],['Knight takes G four','Nxg4 · Ο ίππος παίρνει στο g4','Nxg4 · Knight captures on g4'],['Queen D one mate','Qd1# · Ματ με τη βασίλισσα','Qd1# · Queen checkmate'],['Short castle','O-O · Μικρό ροκέ','O-O · Short castle'],['Long castle','O-O-O · Μεγάλο ροκέ','O-O-O · Long castle'],['Show board / Hide board','Εμφάνιση ή απόκρυψη σκακιέρας','Toggle board visibility'],['Evaluation','Εκτίμηση θέσης','Evaluate the position'],['Best move','Προτεινόμενη κίνηση','Suggest a move'],['Coach on / off','Σχολιασμός κινήσεων','Move feedback']]],
  ['Προπόνηση','Training',[
- ['Level three','Στο Academy, διαδρομές ίππου','In Academy, shortest knight routes'],['Next / Previous','Επόμενη ή προηγούμενη άσκηση','Next or previous exercise'],['Repeat','Επανάληψη εκφώνησης','Repeat the prompt'],['Hint','Υπόδειξη','Get a clue'],['Solution','Άκου τη λύση','Hear the solution'],['Rook B eight','Απάντηση σε άσκηση μνήμης','Memory exercise answer'],['My progress','Πρόοδος','Your progress']]],
+ ['Visualization','Νοερή απεικόνιση','Visualization drills'],['Opening trainer','Εξάσκηση σε ανοίγματα','Opening practice'],['Blindfold level five','Τρεις ματιές στη σκακιέρα ανά παρτίδα','Three peeks per game'],['Puzzle library','Γρίφοι Lichess με φίλτρα','Filtered Lichess puzzles'],['Next block','Επόμενη ενότητα του AI Coach','Next coach block'],['Auto next on','Συνέχεια μετά από σωστή απάντηση','Advance on success'],['Analyze game','Ανάλυση του PGN που φόρτωσες','Analyze the loaded PGN'],['Level three','Στο Academy, διαδρομές ίππου','In Academy, shortest knight routes'],['Next / Previous','Επόμενη ή προηγούμενη άσκηση','Next or previous exercise'],['Repeat','Επανάληψη εκφώνησης','Repeat the prompt'],['Hint','Υπόδειξη','Get a clue'],['Solution','Άκου τη λύση','Hear the solution'],['Rook B eight','Απάντηση σε άσκηση μνήμης','Memory exercise answer'],['My progress','Πρόοδος','Your progress']]],
  ['Ήχος','Audio',[
- ['Sound check','Δοκιμή μικροφώνου','Test the microphone'],['Quiet speech on / off','Ευαισθησία σε χαμηλή φωνή','Quiet voice sensitivity'],['Noisy room on','Πες «Chess» πριν από την εντολή','Prefix commands with “Chess”'],['Chess noisy room off','Απενεργοποίηση λειτουργίας θορύβου','Disable noisy room mode'],['Listening tone on / off','Ηχητικό σήμα ακρόασης','Listening cue']]]
+ ['Train my voice','Προσωπική δοκιμή φωνής','Personal voice practice'],['Hands free on','Ακρόαση με κλειδωμένη οθόνη Android','Keep listening on the Android lock screen'],['Next voice','Αλλαγή εγκατεστημένης αγγλικής φωνής','Cycle English voices'],['Sound check','Δοκιμή μικροφώνου','Test the microphone'],['Quiet speech on / off','Ευαισθησία σε χαμηλή φωνή','Quiet voice sensitivity'],['Noisy room on','Πες «Chess» πριν από την εντολή','Prefix commands with “Chess”'],['Chess noisy room off','Απενεργοποίηση λειτουργίας θορύβου','Disable noisy room mode'],['Listening tone on / off','Ηχητικό σήμα ακρόασης','Listening cue']]]
 ];
 function commands(){
  $('tabs').replaceChildren();$('rows').replaceChildren();
@@ -71,12 +71,12 @@ function language(english){
  $('en').setAttribute('aria-pressed',en);$('el').setAttribute('aria-pressed',!en);
  for(const a of all('[data-en]')){a.dataset.el??=a.textContent;a.textContent=t(a.dataset.el,a.dataset.en)}
  $('search').placeholder=t('Αναζήτηση εντολής','Search commands');
- document.querySelector('.stats b').textContent=t('1.280','1,280');
+ document.querySelector('.stats b').textContent=t('40.000','40,000');
  $('qrNote').textContent=live?'fragiplace.github.io/echo-chess/':t('Το QR θα λειτουργεί μετά τη δημοσίευση.','QR available after publication.');
  if(live)$('report').href=repo+'/issues/new';
  else{
   $('report').download='echo-chess-issue.txt';$('report').textContent=t('Λήψη προτύπου αναφοράς','Download issue template');
-  $('report').href='data:text/plain;charset=utf-8,'+encodeURIComponent('Echo Chess 1.3.1\n'+t('Συσκευή\n\nΤι είπα\n\nΤι συνέβη','Device\n\nWhat I said\n\nWhat happened'))
+  $('report').href='data:text/plain;charset=utf-8,'+encodeURIComponent('Echo Chess 2.0.0\n'+t('Συσκευή\n\nΤι είπα\n\nΤι συνέβη','Device\n\nWhat I said\n\nWhat happened'))
  }
  slide();board();commands()
 }
